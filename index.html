@@ -665,7 +665,7 @@
   var form = document.getElementById('pwForm');
   var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-  var pts = [], els = [], litFlags = [], litCount = 0, finished = false, answered = false;
+  var pts = [], els = [], litFlags = [], order = [], litCount = 0, finished = false, answered = false;
   var mainPath = null, glowPath = null, drawn = false;
 
   function ar(n){ return String(n).replace(/\d/g, function(d){ return '٠١٢٣٤٥٦٧٨٩'[+d]; }); }
@@ -788,19 +788,20 @@
 
   function tapStar(i){
     if (litFlags[i]){
-      if (!finished){ showLine(i); }
+      if (!finished && order[i] != null){ showLine(order[i]); }
       buzz(6);
       return;
     }
     litFlags[i] = true;
+    order[i] = litCount;
     litCount++;
     els[i].classList.add('lit');
     countEl.textContent = String(litCount);
     prog.style.width = (litCount / N * 100).toFixed(1) + '%';
     hint.classList.add('off');
     buzz(12);
-    chime(i);
-    showLine(i);
+    chime(order[i]);
+    showLine(order[i]);
     if (litCount >= N){ finish(); }
   }
 
